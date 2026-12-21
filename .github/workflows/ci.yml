@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      # Every file of the repository, not only what the site shows. The older history stays out:
+      # it is private (Enmienda 4).
+      - run: npm run scan:blocklist -- --tree
+        env:
+          ANON_BLOCKLIST: ${{ secrets.ANON_BLOCKLIST }}
+      # Validates the real content. Pull requests from forks get no secrets, so these steps
+      # fail for them on purpose (ADR-3).
+      - run: npm run build
+        env:
+          ANON_BLOCKLIST: ${{ secrets.ANON_BLOCKLIST }}
+      # Serves the build above: routes, languages, redirect, 404 and internal links.
+      - run: npm run smoke

@@ -1,0 +1,30 @@
+# project-starter lock: editar solo las entradas, nunca la cabecera
+schema=1
+starter_version=0.1.0
+starter_commit=3e40694d0ea3
+slug=portfolio
+tipo=personal
+tier=2
+metodologia=eg
+stack=nextjs
+visibilidad=publico
+generated_at=2026-11-26T19:55:29Z
+--managed--
+d1b8135a56ec4f66bb1c2741466fff6b92c16bef83a19c91ee9132a3276eb542  .claude/agents/goldfish-revisor.md
+c6df1b1d85bf73f2b7ee4258fe13a67014de90837b4ea2b777cce822085abf4d  .claude/rules/stack-nextjs.md
+b4f201cecfd866b5da5bee8767f841c7479ae4e5dd517619ceb666f451e2c230  .claude/skills/bitacora/SKILL.md
+1420f447488561062945968abd1b489f2536feb130cd2520e420979972497cd9  .claude/skills/cierre-hito/SKILL.md
+469c76f4ac50a202d611e663d2678962b3ad3b4363d985d81185fd826ff37d86  .claude/skills/hito/SKILL.md
+9270357465f58d4144954b5447b959ffd6de6a39faeba18e311c6ed0031acef5  .claude/skills/revisar-diff/SKILL.md
+4fc32a77595628fc00e97318d36229ceef7ebe212fb5888551c8e0082d7fb80c  .claude/skills/revisar-diseno/SKILL.md
+--seeded--
+a4eb04fc1e69c0a96966ae63ad1af37267e3e842b8aaf5cd4b83d27af67340da  .claude/settings.json
+d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c  .gitattributes
+435e72e76b9a55198e6791a7c371d46cd44b600ca11d9caa9d0939bfcad0b8a2  .gitignore
+a824574f3b622bd77a976f9b8541cff3652df909ae53d894b8a2c7b965ddc650  CLAUDE.md
+a501e7468973ac4fa8ed9900e9b5b7ea89d5b263c10fe975d71c8adafc575839  docs/adr/0000-plantilla.md
+616ca441c7115409ca283451c164ba57cb8e76e03466d0304c5f73a21da4aa81  docs/bitacora.md
+ba2e626ea50d96b0519aeeea045a29dae5a64eb789ca867a1a11338e1c9c3215  docs/brief.md
+b71af0f701194ce283c4e98ea587805950c3f287683cca6579ace28d28981165  docs/plan.md
+188d22c548272905f317efbaadfdc35f12ef75bb3bff756c88c18f2a1f14e1a0  docs/prd.md
+9839eb469c8cb31d950d4b5d3dad7d77249fb5a2e4b4300df431d0808b062825  docs/spec.md

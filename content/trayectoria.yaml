@@ -1,0 +1,38 @@
+# Trayectoria laboral, del empleo más reciente al más antiguo.
+# Nombres reales de empleadores NUNCA aquí: solo descripciones anonimizadas (docs/anonimizacion.md).
+
+- empleador: retail-omnicanal
+  nombre: { es: "Empresa de retail omnicanal con manufactura propia", en: "Omnichannel retail company with in-house manufacturing" }
+  inicio: 2025-04
+  fin: null
+  rol: { es: "Líder de transformación digital", en: "Digital Transformation Lead" }
+  resumen:
+    es: "Llevé la operación de WhatsApp y hojas de cálculo a Odoo como núcleo, con un ecosistema de 10 webapps, datos e integraciones a su alrededor."
+    en: "Moved operations from WhatsApp and spreadsheets to Odoo as the core, with an ecosystem of 10 web apps, data, and integrations around it."
+
+- empleador: consultora-odoo
+  nombre: { es: "Consultora de implementación de Odoo ERP", en: "Odoo ERP implementation consultancy" }
+  inicio: 2022-01
+  fin: 2025-04
+  rol: { es: "Gerente de ERP y BI", en: "ERP and BI Manager" }
+  resumen:
+    es: "Lideré el área de implementaciones de Odoo con un equipo pequeño, con responsabilidad sobre recursos y costos. Entregué más de 10 implementaciones para clientes de retail, manufactura, salud y distribución, con módulos a la medida en Python y dashboards dentro de Odoo."
+    en: "Led the Odoo implementation practice with a small team, accountable for resources and costs. Delivered 10+ implementations for retail, manufacturing, healthcare, and distribution clients, with custom Python modules and in-Odoo dashboards."
+
+- empleador: empresa-ti-erp
+  nombre: { es: "Empresa de soluciones de TI con práctica de ERP", en: "IT solutions company with an ERP practice" }
+  inicio: 2018-04
+  fin: 2021-09
+  rol: { es: "Consultor ERP", en: "ERP Consultant" }
+  resumen:
+    es: "Administré el Odoo interno y di soporte a más de 50 usuarios entre equipo interno y clientes. Desarrollé módulos para adaptar Odoo a las reglas de negocio y apoyé implementaciones para clientes."
+    en: "Administered the internal Odoo instance and supported 50+ users across the internal team and clients. Built modules to fit Odoo to business rules and supported client implementations."
+
+- empleador: consultora-gestion
+  nombre: { es: "Consultora de gestión y tecnología", en: "Management and technology consultancy" }
+  inicio: 2017-02
+  fin: 2018-03
+  rol: { es: "Consultor", en: "Consultant" }
+  resumen:
+    es: "Planeé y di seguimiento a proyectos tecnológicos del área de infraestructura de una institución bancaria internacional, en un equipo de 3 personas que cerró el 80% de los proyectos activos y entrantes en un año."
+    en: "Planned and tracked technology projects for the infrastructure area of an international bank, in a team of 3 that closed 80% of active and incoming projects within a year."

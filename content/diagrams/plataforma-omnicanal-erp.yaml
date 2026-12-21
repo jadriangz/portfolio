@@ -1,0 +1,172 @@
+# Diagrama del caso plataforma-omnicanal-erp. Sin coordenadas: el layout lo calcula elkjs en el build.
+# Un flujo se atenúa si cualquiera de sus extremos está en `retira` de la etapa activa.
+
+capas:
+  - { id: apps,    etiqueta: { es: "Aplicaciones", en: "Applications" } }
+  - { id: datos,   etiqueta: { es: "Datos e integración", en: "Data and integration" } }
+  - { id: nucleo,  etiqueta: { es: "Núcleo ERP", en: "ERP core" } }
+  - { id: canales, etiqueta: { es: "Canales y servicios externos", en: "Channels and external services" } }
+
+nodos:
+  - id: hojas
+    capa: apps
+    etiqueta: { es: "WhatsApp y hojas", en: "WhatsApp and sheets" }
+    detalle: { es: "WhatsApp, Excel y hojas de Google: la operación antes del ERP.", en: "WhatsApp, Excel, and Google Sheets: operations before the ERP." }
+    estado: retiro
+  - id: portal
+    capa: apps
+    etiqueta: { es: "Portal operativo", en: "Operations portal" }
+    detalle: { es: "Next.js en un monorepo. Habla con el ERP y con la tienda en línea solo desde el servidor.", en: "Next.js in a monorepo. Talks to the ERP and the online store from the server only." }
+  - id: legacy
+    capa: apps
+    etiqueta: { es: "Primeras webapps", en: "First-generation apps" }
+    detalle: { es: "Apps por área que conviven hasta que el portal las absorbe.", en: "Per-area apps that coexist until the portal absorbs them." }
+    estado: retiro
+  - id: workers
+    capa: apps
+    etiqueta: { es: "Serverless heredado", en: "Legacy serverless" }
+    detalle: { es: "Integraciones y jobs de las primeras webapps; su lógica migra al portal.", en: "Integrations and jobs of the first apps; their logic moves to the portal." }
+    estado: retiro
+  - id: auth
+    capa: datos
+    etiqueta: { es: "Auth y roles", en: "Auth and roles" }
+    detalle: { es: "Permisos por módulo; autorización en cuatro capas.", en: "Per-module permissions; four layers of authorization." }
+  - id: db
+    capa: datos
+    etiqueta: { es: "Postgres + RLS", en: "Postgres + RLS" }
+    detalle: { es: "Fuente de verdad de usuarios, estado operativo e ingesta de canales. Nunca de contabilidad ni inventario.", en: "Source of truth for users, operational state, and channel ingestion. Never for accounting or inventory." }
+  - id: ef
+    capa: datos
+    etiqueta: { es: "Edge Functions", en: "Edge Functions" }
+    detalle: { es: "Integraciones, webhooks e ingesta.", en: "Integrations, webhooks, and ingestion." }
+  - id: cron
+    capa: datos
+    etiqueta: { es: "pg_cron", en: "pg_cron" }
+    detalle: { es: "Calendario de sincronización: cada hora, cada seis horas, diario y semanal.", en: "Sync schedule: hourly, every six hours, daily, and weekly." }
+  - id: erp
+    capa: nucleo
+    etiqueta: { es: "Odoo 18", en: "Odoo 18" }
+    detalle: { es: "Fuente de verdad de lo que la empresa tiene, debe y vendió: inventario, compras, manufactura, contabilidad y CFDI.", en: "Source of truth for what the company has, owes, and sold: inventory, purchasing, manufacturing, accounting, and CFDI." }
+  - id: shop
+    capa: canales
+    etiqueta: { es: "Shopify", en: "Shopify" }
+    detalle: { es: "Fuente de verdad de precios, descuentos e inventario visible por ubicación.", en: "Source of truth for prices, discounts, and visible stock per location." }
+  - id: social
+    capa: canales
+    etiqueta: { es: "Social commerce", en: "Social commerce" }
+    detalle: { es: "Finanzas por orden vía API con OAuth.", en: "Per-order financials via OAuth API." }
+  - id: ads
+    capa: canales
+    etiqueta: { es: "Publicidad", en: "Advertising" }
+    detalle: { es: "Pipeline diario: gasto, alcance, creativos y atribución.", en: "Daily pipeline: spend, reach, creatives, and attribution." }
+  - id: crm
+    capa: canales
+    etiqueta: { es: "Email y mensajería", en: "Email and messaging" }
+    detalle: { es: "Perfiles y consentimiento para el CDP.", en: "Profiles and consent for the CDP." }
+  - id: cfdi
+    capa: canales
+    etiqueta: { es: "CFDI (SAT)", en: "CFDI (SAT)" }
+    detalle: { es: "Facturas electrónicas de proveedores por API, convertidas en borradores en el ERP. Cuando una venta requiere CFDI, se emite y timbra desde el ERP.", en: "Supplier e-invoices via API, turned into drafts in the ERP. When a sale requires an e-invoice, it is issued and stamped from the ERP." }
+  - id: banco
+    capa: canales
+    etiqueta: { es: "Banco y pagos", en: "Bank and payments" }
+    detalle: { es: "Estados de cuenta por archivo para conciliación.", en: "Statements by file for reconciliation." }
+  - id: wms
+    capa: canales
+    etiqueta: { es: "WMS / 3PL", en: "WMS / 3PL" }
+    detalle: { es: "Almacén externo; sincronización periódica en ambos sentidos.", en: "External warehouse; periodic two-way sync." }
+
+flujos:
+  - { id: f-hojas-shop,   de: hojas,   a: shop,   etiqueta: { es: "Captura manual", en: "Manual entry" }, estado: retiro }
+  - { id: f-portal-erp,   de: portal,  a: erp,    etiqueta: { es: "Gateway de servidor", en: "Server gateway" } }
+  - { id: f-portal-shop,  de: portal,  a: shop,   etiqueta: { es: "Gateway de servidor", en: "Server gateway" } }
+  - { id: f-portal-auth,  de: portal,  a: auth }
+  - { id: f-portal-db,    de: portal,  a: db }
+  - { id: f-portal-ef,    de: portal,  a: ef,     etiqueta: { es: "Traslados", en: "Transfers" } }
+  - { id: f-cron-ef,      de: cron,    a: ef }
+  - { id: f-ef-db,        de: ef,      a: db,     etiqueta: { es: "Ingesta", en: "Ingestion" } }
+  - { id: f-ef-erp,       de: ef,      a: erp }
+  - { id: f-ef-shop,      de: ef,      a: shop,   bidireccional: true }
+  - { id: f-ef-social,    de: ef,      a: social }
+  - { id: f-ef-ads,       de: ef,      a: ads }
+  - { id: f-ef-crm,       de: ef,      a: crm }
+  - { id: f-ef-wms,       de: ef,      a: wms,    bidireccional: true }
+  - { id: f-erp-shop,     de: erp,     a: shop,   etiqueta: { es: "Existencia de planta", en: "Plant stock" } }
+  - { id: f-legacy-workers, de: legacy, a: workers, estado: retiro }
+  - { id: f-workers-erp,  de: workers, a: erp,    estado: retiro }
+  - { id: f-workers-cfdi, de: workers, a: cfdi,   estado: retiro }
+  - { id: f-banco-legacy, de: banco,   a: legacy, etiqueta: { es: "Archivo", en: "File upload" }, estado: retiro }
+  - { id: f-cfdi-portal,  de: cfdi,    a: portal, etiqueta: { es: "CFDI de proveedores", en: "Supplier e-invoices" } }
+  - { id: f-banco-portal, de: banco,   a: portal, etiqueta: { es: "Estados de cuenta (archivo)", en: "Bank statements (file)" } }
+  - { id: f-erp-cfdi,     de: erp,     a: cfdi,   etiqueta: { es: "Emisión y timbrado", en: "Issuing and stamping" } }
+
+recorridos:
+  - id: venta-tienda
+    etiqueta: { es: "Venta en tienda", en: "In-store sale" }
+    nodos: [portal, auth, db, erp, shop]
+    flujos: [f-portal-auth, f-portal-db, f-portal-erp, f-portal-shop]
+    pasos:
+      - { es: "La tablet cobra con un snapshot de precios y descuentos de Shopify.", en: "The tablet charges using a snapshot of Shopify prices and discounts." }
+      - { es: "La operación llega con un id generado en el dispositivo (idempotencia).", en: "The operation arrives with a device-generated ID (idempotency)." }
+      - { es: "El servidor crea en el ERP: orden, factura, pago y entrega.", en: "The server creates in the ERP: order, invoice, payment, and delivery." }
+      - { es: "Ajusta el inventario de la tienda en Shopify, una sola vez.", en: "It adjusts store stock in Shopify, exactly once." }
+  - id: venta-linea
+    etiqueta: { es: "Venta en línea", en: "Online sale" }
+    nodos: [shop, ef, db, cron]
+    flujos: [f-ef-shop, f-ef-db, f-cron-ef]
+    pasos:
+      - { es: "Shopify recibe la orden.", en: "Shopify receives the order." }
+      - { es: "Webhooks y tareas programadas la ingieren a Postgres.", en: "Webhooks and scheduled jobs ingest it into Postgres." }
+      - { es: "Alimenta BI, clasificación de productos, pronóstico y CDP.", en: "It feeds BI, product tiering, forecasting, and the CDP." }
+  - id: produccion-abasto
+    etiqueta: { es: "Producción y abasto", en: "Production and supply" }
+    nodos: [portal, erp, shop, ef, wms]
+    flujos: [f-portal-erp, f-erp-shop, f-portal-ef, f-ef-erp, f-ef-shop, f-ef-wms]
+    pasos:
+      - { es: "El pronóstico sugiere órdenes de fabricación; el portal las crea en el ERP.", en: "Forecasting suggests manufacturing orders; the portal creates them in the ERP." }
+      - { es: "Una automatización del ERP refleja la existencia de planta en Shopify.", en: "An ERP automation mirrors plant stock to Shopify." }
+      - { es: "Los traslados mueven inventario en el ERP, en Shopify y en el 3PL.", en: "Transfers move stock in the ERP, Shopify, and the 3PL." }
+  - id: compras-cxp
+    etiqueta: { es: "Compras y cuentas por pagar", en: "Purchasing and payables" }
+    nodos: [portal, erp, workers, cfdi, banco, legacy]
+    flujos: [f-portal-erp, f-cfdi-portal, f-banco-portal, f-workers-cfdi, f-workers-erp, f-banco-legacy, f-legacy-workers]
+    pasos:
+      - { es: "Reabasto y órdenes de compra desde el portal.", en: "Replenishment and purchase orders from the portal." }
+      - { es: "El CFDI del proveedor se convierte en borrador de factura.", en: "The supplier's CFDI becomes a draft bill." }
+      - { es: "El estado de cuenta se concilia en el ERP.", en: "The bank statement is reconciled in the ERP." }
+  - id: efectivo
+    etiqueta: { es: "Efectivo de tienda a banco", en: "Store cash to bank" }
+    nodos: [portal, erp, db]
+    flujos: [f-portal-erp, f-portal-db]
+    pasos:
+      - { es: "Venta en efectivo a la caja de sucursal.", en: "Cash sale into the store register." }
+      - { es: "Cierre de turno a caja fuerte, con registro separado por tipo de movimiento.", en: "Shift close to the safe, with records kept separate by type of movement." }
+      - { es: "La tienda crea el traslado en borrador; administración lo valida.", en: "The store drafts the transfer; administration validates it." }
+      - { es: "De la caja central al banco, todo como asientos del ERP.", en: "From the central safe to the bank, all as ERP journal entries." }
+  - id: marketing-cdp
+    etiqueta: { es: "Marketing y CDP", en: "Marketing and CDP" }
+    nodos: [cron, ef, db, shop, social, ads, crm]
+    flujos: [f-cron-ef, f-ef-db, f-ef-shop, f-ef-social, f-ef-ads, f-ef-crm]
+    pasos:
+      - { es: "Tareas programadas disparan la ingesta de canales.", en: "Scheduled jobs trigger channel ingestion." }
+      - { es: "Vistas materializadas alimentan los dashboards.", en: "Materialized views feed the dashboards." }
+      - { es: "El CDP calcula RFM y engagement.", en: "The CDP computes RFM and engagement." }
+      - { es: "Los segmentos regresan a Shopify como etiquetas.", en: "Segments go back to Shopify as tags." }
+
+etapas:
+  - id: antes
+    etiqueta: { es: "Antes", en: "Before" }
+    detalle: { es: "WhatsApp, Shopify y hojas de cálculo; sin ERP.", en: "WhatsApp, Shopify, and spreadsheets; no ERP." }
+    retira: [portal, legacy, workers, auth, db, ef, cron, erp, social, ads, crm, cfdi, banco, wms]
+  - id: nucleo
+    etiqueta: { es: "Núcleo", en: "Core" }
+    detalle: { es: "Odoo se implementa como sistema de registro.", en: "Odoo is implemented as the system of record." }
+    retira: [hojas, portal, legacy, workers, auth, db, ef, cron, social, ads, crm]
+  - id: ecosistema
+    etiqueta: { es: "Ecosistema", en: "Ecosystem" }
+    detalle: { es: "10 webapps por área y una capa de datos e integración alrededor del ERP.", en: "10 per-area web apps and a data and integration layer around the ERP." }
+    retira: [hojas, portal]
+  - id: consolidacion
+    etiqueta: { es: "Consolidación", en: "Consolidation" }
+    detalle: { es: "Un portal único absorbe las primeras webapps.", en: "A single portal absorbs the first-generation apps." }
+    retira: [hojas, legacy, workers]

@@ -1,0 +1,25 @@
+capas:
+  - { id: apps, etiqueta: { es: "Aplicaciones", en: "Applications" } }
+  - { id: datos, etiqueta: { es: "Datos", en: "Data" } }
+nodos:
+  - id: portal
+    capa: apps
+    etiqueta: { es: "Portal demo", en: "Demo portal" }
+    detalle: { es: "Texto ficticio.", en: "Made-up text." }
+  - id: base
+    capa: datos
+    etiqueta: { es: "Base demo", en: "Demo database" }
+    detalle: { es: "Texto ficticio.", en: "Made-up text." }
+    estado: retiro
+flujos:
+  - { id: f-portal-base, de: portal, a: base }
+recorridos:
+  - id: consulta
+    etiqueta: { es: "Consulta", en: "Query" }
+    nodos: [portal, base]
+    flujos: [f-portal-base]
+    pasos:
+      - { es: "Paso de prueba.", en: "Test step." }
+etapas:
+  - { id: datos, etiqueta: { es: "Antes", en: "Before" }, detalle: { es: "Uno.", en: "One." }, retira: [portal, f-portal-base] }
+  - { id: despues, etiqueta: { es: "Después", en: "After" }, detalle: { es: "Dos.", en: "Two." } }

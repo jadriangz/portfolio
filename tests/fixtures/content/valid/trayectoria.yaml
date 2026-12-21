@@ -1,0 +1,6 @@
+- empleador: empresa-demo
+  nombre: { es: "Empresa ficticia", en: "Made-up company" }
+  inicio: 2025-01
+  fin: null
+  rol: { es: "Rol de prueba", en: "Test role" }
+  resumen: { es: "Texto de prueba.", en: "Test text." }

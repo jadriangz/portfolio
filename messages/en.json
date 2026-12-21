@@ -1,0 +1,66 @@
+{
+  "Site": { "name": "Jesús Adrián Garza Zavala" },
+  "Nav": { "label": "Main", "home": "Home", "projects": "Projects", "about": "About", "language": "Language", "skip": "Skip to content", "toLight": "Switch to light theme", "toDark": "Switch to dark theme" },
+  "Home": {
+    "headline": "Digital transformation, ERP and process automation",
+    "subheadline": "8+ years implementing Odoo and building the systems around it: integrations, web apps and reporting that replace spreadsheets with real-time operations. Today I design and build software with AI-assisted development.",
+    "projects": "View projects",
+    "stack": "Stack",
+    "featured": "Featured projects",
+    "all": "See all projects"
+  },
+  "Contact": { "linkedin": "LinkedIn", "cv": "CV available on request" },
+  "Projects": {
+    "title": "Projects",
+    "description": "Case studies from employment and independent projects.",
+    "work": "Employment",
+    "independent": "Independent projects",
+    "kind": { "personal": "Standalone", "cliente": "Freelance", "trabajo": "Employment" }
+  },
+  "Case": {
+    "sections": "Sections",
+    "fallback": "This case has not been translated yet. It is shown in Spanish.",
+    "role": "Role",
+    "period": "Period",
+    "stack": "Stack",
+    "type": "Type",
+    "work": "Employment",
+    "independent": "Independent",
+    "links": "Links",
+    "link": { "repo": "Repository", "demo": "Demo", "caso": "Case" },
+    "section": {
+      "problem": "Problem",
+      "approach": "Approach",
+      "solution": "Solution",
+      "claude": "How Claude Code was used",
+      "results": "Results",
+      "lessons": "Lessons learned"
+    }
+  },
+  "Diagram": {
+    "title": "Architecture diagram",
+    "interactive": "Interactive version",
+    "stage": "Stage",
+    "route": "Walkthrough",
+    "hint": "Choose a system or a walkthrough to see its details.",
+    "steps": "Steps",
+    "flows": "Flows",
+    "show": "Show details",
+    "hide": "Hide",
+    "close": "Close details",
+    "off": "not in this stage",
+    "unused": "Not in use in this stage.",
+    "unusedList": "Not in use in this stage",
+    "noRoute": "This walkthrough does not exist in this stage.",
+    "list": "View the diagram as text",
+    "systems": "Systems",
+    "routes": "Walkthroughs",
+    "stages": "Stages",
+    "flow": "Data flow",
+    "retiring": "To be retired",
+    "offLegend": "Not in this stage"
+  },
+  "About": { "title": "About", "career": "Career", "case": "Case study", "fallback": "This text has not been translated yet. It is shown in Spanish." },
+  "Period": { "present": "Present", "paused": "Paused" },
+  "NotFound": { "title": "Page not found", "text": "The page you are looking for does not exist or has moved.", "home": "Go to the home page" }
+}

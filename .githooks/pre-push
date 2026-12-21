@@ -1,0 +1,46 @@
+#!/bin/sh
+# Every push to main publishes the site: scans the files as they are now and the commits of
+# the push, not the older history, which already is in the remote.
+# Opt-in, once per clone: npm run hooks:install
+# Private commits only go to portfolio-dev: anywhere else, every commit must be a release.
+# The terms come from .env.local or, without that file, from ANON_BLOCKLIST. The push stops
+# without them, and also if both exist and are not the same.
+
+remote=$1
+name=${2%/}
+name=${name%.git}
+name=${name##*/}
+name=${name##*:}
+reread=
+set -- --tree
+while read -r _ local_id remote_ref remote_id; do
+  case $local_id in *[!0]*) ;; *) continue ;; esac # Deletes a branch.
+  if [ "$name" != portfolio-dev ]; then
+    # Checked by address: what this clone knows about a remote may be about its former one.
+    subjects=$(git log --format=%s "$local_id" --) || exit 1
+    if printf '%s\n' "$subjects" | grep -qvE '^release v[0-9]'; then
+      echo "Push detenido: el remoto no es portfolio-dev y estos commits son del historial privado." >&2
+      echo "Si el repo privado aún no tiene su nombre nuevo: Dossier, Anexo D, paso 3a." >&2
+      exit 1
+    fi
+  fi
+  set -- "$@" --ref "$remote_ref"
+  # A new branch, or a remote commit that is not here: whatever the remote does not have yet.
+  case $remote_id in *[!0]*) known=$remote_id ;; *) known= ;; esac
+  if [ -n "$known" ] && git cat-file -e "$known^{commit}" 2>/dev/null; then
+    set -- "$@" --range "$known..$local_id"
+    commits=$(git rev-list --full-history "$known..$local_id" -- content docs) || exit 1
+  else
+    set -- "$@" --new "$local_id" "$remote"
+    commits=$(git rev-list --full-history "$local_id" --not "--remotes=$remote" -- content docs) || exit 1
+  fi
+  if [ -n "$commits" ]; then reread=1; fi
+done
+[ $# -gt 1 ] || exit 0
+
+echo "Escaneo del blocklist: archivos actuales y commits de este push"
+node scripts/scan-blocklist.mjs --env-local "$@" || { echo "Push detenido" >&2; exit 1; }
+
+if [ -n "$reread" ]; then
+  echo "Recuerda: los cambios en content/ y docs/ requieren tu relectura antes de publicarse."
+fi

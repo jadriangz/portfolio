@@ -1,0 +1,55 @@
+{
+  "name": "portfolio",
+  "version": "0.9.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "scan:blocklist": "node scripts/scan-blocklist.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "release": "node scripts/release.mjs",
+    "check:links": "node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "elkjs": "0.12.2",
+    "gray-matter": "^4",
+    "hast-util-to-string": "^3.0.1",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-to-string": "^4.0.0",
+    "micromark-extension-gfm": "^3.0.0",
+    "next": "16.5.2",
+    "next-intl": "^4.17.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vite": "^8",
+    "vitest": "^5"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0"
+  },
+  "license": "MIT"
+}

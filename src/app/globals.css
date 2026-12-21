@@ -1,0 +1,718 @@
+@import "tailwindcss";
+
+/* Colors live only here, once per theme (ADR-5). tests/theme.test.ts checks their contrast. */
+:root {
+  color-scheme: light;
+  --header-height: 3.5rem;
+  --bg: #f8f9f7;
+  --surface: #edf0ec;
+  --text: #17211d;
+  --muted: #4c5a54;
+  --border: #d2d9d4;
+  --control: #74827b;
+  --accent: #0a6249;
+  --on-accent: #ffffff;
+  --notice: #fbefcf;
+  --on-notice: #553f00;
+  --layer-1: #e3f1ea;
+  --layer-2: #e4ebf7;
+  --layer-3: #f7edd9;
+  --layer-4: #f0e6f4;
+}
+
+/* Only on screen: paper always gets the light theme. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #101614;
+    --surface: #1a2320;
+    --text: #e6ece8;
+    --muted: #a6b4ad;
+    --border: #2d3934;
+    --control: #73837b;
+    --accent: #62cda4;
+    --on-accent: #08201a;
+    --notice: #382d12;
+    --on-notice: #f3dfa8;
+    --layer-1: #15271f;
+    --layer-2: #172338;
+    --layer-3: #2b2413;
+    --layer-4: #281c2f;
+  }
+}
+
+@theme inline {
+  /* Drops Tailwind's palette: a fixed color has no class to use. */
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-notice: var(--notice);
+  --color-on-notice: var(--on-notice);
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    /* Neither anchors nor the focused element end up behind the sticky header. */
+    scroll-padding-top: var(--header-height);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-hanken), system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--header-height);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border: 1px solid var(--control);
+    border-radius: 0.375rem;
+    padding-inline: 1.25rem;
+    font-weight: 600;
+  }
+
+  .button:hover {
+    background: var(--surface);
+  }
+
+  .button-primary,
+  .button-primary:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .button-primary:hover {
+    text-decoration: underline;
+  }
+
+  /* A row of the record: dates and kind on the left, the text on the right. */
+  .entry {
+    display: grid;
+    gap: 0.25rem 2rem;
+    border-top: 1px solid var(--border);
+    padding-block: 1.5rem;
+  }
+
+  @media (width >= 48rem) {
+    .entry {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+  }
+
+  .case-facts .entry {
+    padding-block: 0.75rem;
+  }
+
+  /* Text written in Markdown. */
+  .prose {
+    max-width: 68ch;
+    overflow-wrap: break-word;
+  }
+
+  .prose > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose h3 {
+    margin-top: 1.75rem;
+    font-size: 1.125rem;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li,
+  .prose li > ul {
+    margin-top: 0.5rem;
+  }
+
+  .prose li::marker {
+    color: var(--muted);
+  }
+
+  .prose a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .prose code {
+    border-radius: 0.25rem;
+    background: var(--surface);
+    padding: 0.1em 0.3em;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.875em;
+  }
+
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .prose th,
+  .prose td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.625rem 0.75rem 0.625rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  /* On a phone each row becomes a block, so the table never scrolls sideways. */
+  @media screen and (width < 40rem) {
+    .prose table,
+    .prose tbody,
+    .prose tr,
+    .prose td {
+      display: block;
+    }
+
+    .prose thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .prose tr {
+      border-bottom: 1px solid var(--border);
+      padding-block: 0.75rem;
+    }
+
+    .prose td {
+      border: 0;
+      padding: 0.125rem 0;
+    }
+
+    .prose td:first-child {
+      font-weight: 650;
+    }
+
+    .prose td[data-label]::before {
+      content: attr(data-label) ": ";
+      color: var(--muted);
+    }
+  }
+
+  /* Each theme shows the icon of the other. Without JavaScript the control is hidden. */
+  .theme-toggle,
+  [data-theme="light"] .theme-to-light,
+  [data-theme="dark"] .theme-to-dark {
+    display: none;
+  }
+
+  [data-theme] .theme-toggle {
+    display: inline-flex;
+    min-width: 2.75rem;
+    justify-content: center;
+  }
+}
+
+/* Diagram of a case. The drawing comes from the build; the island only switches classes. */
+@layer components {
+  .dg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .dg-vertical,
+  .dg-vertical-final {
+    display: none;
+  }
+
+  /* A phone gets the final stage alone; any other stage needs the whole drawing. */
+  @media (width < 48rem) {
+    .dg-horizontal,
+    .is-final .dg-vertical {
+      display: none;
+    }
+
+    .dg-vertical,
+    .is-final .dg-vertical-final {
+      display: block;
+    }
+  }
+
+  .dg-0 { --layer: var(--layer-1); }
+  .dg-1 { --layer: var(--layer-2); }
+  .dg-2 { --layer: var(--layer-3); }
+  .dg-3 { --layer: var(--layer-4); }
+
+  .dg-layer {
+    fill: var(--layer);
+  }
+
+  .dg-title {
+    fill: var(--muted);
+    /* Keeps the title readable where a flow goes through it. */
+    stroke: var(--layer);
+    stroke-width: 4px;
+    paint-order: stroke;
+  }
+
+  .dg-flow {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.25px;
+  }
+
+  /* Only on paper. Its background hides the flow it sits on. */
+  .dg-label {
+    fill: var(--muted);
+    text-anchor: middle;
+  }
+
+  .dg-label rect {
+    fill: var(--layer, var(--bg));
+  }
+
+  .diagram-print {
+    display: none;
+  }
+
+  .dg-node rect {
+    fill: var(--bg);
+    stroke: var(--control);
+  }
+
+  .dg-node text {
+    fill: var(--text);
+    text-anchor: middle;
+  }
+
+  .dg-node[role="button"] {
+    cursor: pointer;
+  }
+
+  .dg-node[role="button"]:hover rect {
+    fill: var(--surface);
+  }
+
+  .dg-flow.is-retiring,
+  .dg-node.is-retiring rect {
+    stroke-dasharray: 4 3;
+  }
+
+  /* Out of the stage, or foreign to the chosen route: lines almost fade into the background.
+     Texts stay readable. */
+  .dg-flow.is-off,
+  .dg-node.is-off rect,
+  .has-route .dg-flow:not(.is-on),
+  .has-route .dg-node:not(.is-on, .is-picked) rect {
+    stroke: var(--border);
+  }
+
+  .dg .is-off text,
+  .has-route .dg-node:not(.is-on) text {
+    fill: var(--muted);
+    font-weight: 400;
+  }
+
+  .has-route .dg-flow:not(.is-on) {
+    stroke-width: 1px;
+  }
+
+  .dg-flow.is-on {
+    stroke: var(--accent);
+    stroke-width: 2.5px;
+  }
+
+  .dg-node.is-on rect,
+  .dg-node.is-picked rect {
+    stroke: var(--accent);
+    stroke-width: 2px;
+  }
+
+  .dg-node.is-picked rect {
+    stroke-width: 4px;
+  }
+
+  /* Stronger than every state above, and unlike any of them. The global outline adds to it. */
+  .diagram .dg .dg-node:focus-visible rect {
+    stroke: var(--text);
+    stroke-width: 3px;
+    stroke-dasharray: none;
+  }
+
+  /* Once, when a route is chosen. */
+  @media (prefers-reduced-motion: no-preference) {
+    .dg .is-on {
+      animation: diagram-in 180ms ease-out;
+    }
+  }
+
+  /* Like the theme toggle, the controls do nothing without JavaScript. */
+  .diagram-controls,
+  .diagram-panel {
+    display: none;
+  }
+
+  [data-theme] .diagram-controls {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1rem 1.5rem;
+  }
+
+  .diagram-controls fieldset {
+    min-width: 0;
+  }
+
+  .diagram-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* One row that scrolls on its own. It reaches the edges of the screen and fades there, so a
+     cut chip tells there are more; the first and the last one rest clear of the fade. */
+  @media (width < 48rem) {
+    .diagram-chips {
+      --start: 1.25rem; /* The margin of the page. */
+      --end: 2.5rem;
+      --fade: var(--start);
+      flex-wrap: nowrap;
+      margin-inline: calc(-1 * var(--start));
+      overflow-x: auto;
+      /* Room for the focus outline, which the scroll would cut. */
+      padding: 0.375rem var(--end) 0.375rem var(--start);
+      scrollbar-width: none;
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        var(--text) var(--fade) calc(100% - var(--end)),
+        transparent
+      );
+    }
+
+    .diagram-chips.is-scrolled {
+      --fade: 3rem;
+    }
+
+    .diagram-chips button {
+      flex: none;
+    }
+  }
+
+  .diagram-controls legend {
+    margin-bottom: 0.375rem;
+    font-weight: 600;
+  }
+
+  .diagram button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border: 1px solid var(--control);
+    border-radius: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    cursor: pointer;
+  }
+
+  .diagram button:hover {
+    background: var(--surface);
+  }
+
+  .diagram button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .diagram-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .diagram-legend li::before {
+    display: inline-block;
+    width: 1.5rem;
+    margin-right: 0.5rem;
+    border-top: 2px solid var(--muted);
+    vertical-align: middle;
+    content: "";
+  }
+
+  .diagram-legend .key-retiring::before {
+    border-top-style: dashed;
+  }
+
+  .diagram-legend .key-off::before {
+    border-top-color: var(--border);
+  }
+
+  [data-theme] .diagram-panel {
+    display: block;
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--bg);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  /* Stays in view while the detail scrolls. */
+  .diagram-bar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    gap: 0.5rem;
+    align-items: center;
+    border-radius: inherit;
+    background: var(--bg);
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    min-height: 3.75rem;
+  }
+
+  .diagram-bar button {
+    flex: none;
+    background: var(--bg);
+  }
+
+  .diagram-detail {
+    padding: 0 1rem 0.75rem;
+  }
+
+  .diagram-more {
+    display: none;
+  }
+
+  /* On a phone the panel opens as a bar, so it does not cover the diagram. */
+  @media (width < 48rem) {
+    .diagram-panel.is-open {
+      position: sticky;
+      bottom: 0;
+      max-height: 33vh;
+      overflow-y: auto;
+    }
+
+    .diagram-more {
+      display: block;
+    }
+
+    .diagram-panel:not(.is-expanded) .diagram-detail {
+      display: none;
+    }
+  }
+
+  .diagram-list {
+    margin-top: 1rem;
+  }
+
+  .diagram-list summary {
+    display: list-item;
+    min-height: 2.75rem;
+    padding-block: 0.5rem;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .diagram-list h4 {
+    margin-top: 1rem;
+    font-weight: 650;
+  }
+
+  .diagram ol,
+  .diagram-panel ul,
+  .diagram-list ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .diagram ol {
+    list-style: decimal;
+  }
+}
+
+@keyframes diagram-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The focused system never ends up behind the open panel. */
+@media (width < 48rem) {
+  html:has(.diagram-panel.is-open) {
+    scroll-padding-bottom: 6rem;
+  }
+
+  html:has(.diagram-panel.is-expanded) {
+    scroll-padding-bottom: 35vh;
+  }
+}
+
+/* Case studies are attached to applications: up to 3 A4 sheets of text, of
+   10.5pt or more, plus one for the diagram. */
+@page {
+  size: A4;
+  margin: 12mm 15mm;
+}
+
+@media print {
+  html {
+    font-size: 10.5pt;
+  }
+
+  body {
+    display: block;
+    background: none;
+    line-height: 1.32;
+  }
+
+  .site-header,
+  .site-footer {
+    display: none;
+  }
+
+  main#content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .diagram-print {
+    display: block;
+    break-inside: avoid;
+    margin-top: 1rem;
+  }
+
+  .dg-print {
+    max-height: 235mm;
+    margin-block: 0.5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 2;
+    widows: 2;
+  }
+
+  tr,
+  .entry {
+    break-inside: avoid;
+  }
+
+  .entry {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    padding-block: 0.5rem;
+  }
+
+  .case-facts .entry {
+    padding-block: 0.15rem;
+  }
+
+  .prose {
+    max-width: none;
+  }
+
+  .prose > * + * {
+    margin-top: 0.4rem;
+  }
+
+  .prose li + li,
+  .prose li > ul {
+    margin-top: 0.12rem;
+  }
+
+  .prose table,
+  .prose code {
+    font-size: 1em;
+  }
+
+  .prose code {
+    background: none;
+    padding: 0;
+  }
+
+  .prose th,
+  .prose td {
+    padding-block: 0.25rem;
+    line-height: 1.3;
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "Site": { "name": "Jesús Adrián Garza Zavala" },
+  "Nav": { "label": "Principal", "home": "Inicio", "projects": "Proyectos", "about": "Sobre mí", "language": "Idioma", "skip": "Saltar al contenido", "toLight": "Cambiar a tema claro", "toDark": "Cambiar a tema oscuro" },
+  "Home": {
+    "headline": "Transformación digital, ERP y automatización de procesos",
+    "subheadline": "Más de 8 años implementando Odoo y construyendo los sistemas a su alrededor: integraciones, webapps y reportería que sustituyen hojas de cálculo por operación en tiempo real. Hoy diseño y construyo software con desarrollo asistido por IA.",
+    "projects": "Ver proyectos",
+    "stack": "Stack",
+    "featured": "Proyectos destacados",
+    "all": "Ver todos los proyectos"
+  },
+  "Contact": { "linkedin": "LinkedIn", "cv": "CV disponible a solicitud" },
+  "Projects": {
+    "title": "Proyectos",
+    "description": "Casos de estudio por trayectoria laboral y proyectos independientes.",
+    "work": "Trayectoria laboral",
+    "independent": "Proyectos independientes",
+    "kind": { "personal": "Standalone", "cliente": "Freelance", "trabajo": "Trabajo" }
+  },
+  "Case": {
+    "sections": "Secciones",
+    "fallback": "Este caso aún no está traducido. Se muestra en español.",
+    "role": "Rol",
+    "period": "Periodo",
+    "stack": "Stack",
+    "type": "Tipo",
+    "work": "Trabajo",
+    "independent": "Independiente",
+    "links": "Enlaces",
+    "link": { "repo": "Repositorio", "demo": "Demo", "caso": "Caso" },
+    "section": {
+      "problem": "Problema",
+      "approach": "Enfoque",
+      "solution": "Solución",
+      "claude": "Cómo se usó Claude Code",
+      "results": "Resultados",
+      "lessons": "Aprendizajes"
+    }
+  },
+  "Diagram": {
+    "title": "Diagrama de arquitectura",
+    "interactive": "Versión interactiva",
+    "stage": "Etapa",
+    "route": "Recorrido",
+    "hint": "Elige un sistema o un recorrido para ver su detalle.",
+    "steps": "Pasos",
+    "flows": "Flujos",
+    "show": "Ver detalle",
+    "hide": "Ocultar",
+    "close": "Cerrar el detalle",
+    "off": "fuera de esta etapa",
+    "unused": "Sin uso en esta etapa.",
+    "unusedList": "Sin uso en esta etapa",
+    "noRoute": "Este recorrido no existe en esta etapa.",
+    "list": "Ver el diagrama como texto",
+    "systems": "Sistemas",
+    "routes": "Recorridos",
+    "stages": "Etapas",
+    "flow": "Flujo de datos",
+    "retiring": "Por retirar",
+    "offLegend": "Fuera de esta etapa"
+  },
+  "About": { "title": "Sobre mí", "career": "Trayectoria", "case": "Caso de estudio", "fallback": "Este texto aún no está traducido. Se muestra en español." },
+  "Period": { "present": "Actualidad", "paused": "En pausa" },
+  "NotFound": { "title": "Página no encontrada", "text": "La página que buscas no existe o cambió de dirección.", "home": "Ir al inicio" }
+}

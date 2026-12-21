@@ -1,0 +1,219 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`markup > horizontal drawing 1`] = `
+"<svg role="img" aria-labelledby="alt" viewBox="0 0 262 134" class="dg" style="max-width:341px">
+<rect class="dg-layer dg-0" x="0" y="0" width="86" height="134" rx="6">
+</rect>
+<rect class="dg-layer dg-1" x="88" y="0" width="86" height="134" rx="6">
+</rect>
+<rect class="dg-layer dg-2" x="176" y="0" width="86" height="134" rx="6">
+</rect>
+<path data-flow="f-viejo" class="dg-flow is-off" d="M168 107H182M178 103l4 4l-4 4">
+</path>
+<path data-flow="f-nuevo" class="dg-flow" d="M80 66H175V93H182M178 89l4 4l-4 4">
+</path>
+<path data-flow="f-extra" class="dg-flow is-off" d="M80 45H87V41H182M178 37l4 4l-4 4">
+</path>
+<path data-flow="f-sube" class="dg-flow" d="M182 55H80M84 51l-4 4l4 4">
+</path>
+<text class="dg-title dg-0">
+<tspan x="6" y="17">Aplicaciones</tspan>
+</text>
+<text class="dg-title dg-1">
+<tspan x="94" y="17">Puente</tspan>
+</text>
+<text class="dg-title dg-2">
+<tspan x="182" y="17">Datos</tspan>
+</text>
+<g data-node="viejo" class="dg-node is-off">
+<rect x="94" y="86" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="131" y="103">Sistema </tspan>
+<tspan x="131" y="118">viejo</tspan>
+</text>
+</g>
+<g data-node="nuevo" class="dg-node">
+<rect x="6" y="34" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="43" y="51">Sistema </tspan>
+<tspan x="43" y="66">nuevo</tspan>
+</text>
+</g>
+<g data-node="base" class="dg-node">
+<rect x="182" y="79" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="219" y="96">Sistema </tspan>
+<tspan x="219" y="111">base</tspan>
+</text>
+</g>
+<g data-node="copia" class="dg-node">
+<rect x="182" y="27" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="219" y="44">Sistema </tspan>
+<tspan x="219" y="59">copia</tspan>
+</text>
+</g>
+</svg>"
+`;
+
+exports[`markup > print drawing 1`] = `
+"<svg role="img" aria-labelledby="alt" viewBox="0 0 214 181" class="dg" style="max-width:278px">
+<rect class="dg-layer dg-0" x="0" y="0" width="214" height="75" rx="6">
+</rect>
+<rect class="dg-layer dg-1" x="0" y="106" width="214" height="75" rx="6">
+</rect>
+<path data-flow="f-nuevo" class="dg-flow" d="M54 69V133M50 129l4 4l4 -4">
+</path>
+<path data-flow="f-sube" class="dg-flow" d="M160 133V76H86V69M82 73l4 -4l4 4">
+</path>
+<text class="dg-title dg-0">
+<tspan x="6" y="17">Aplicaciones</tspan>
+</text>
+<text class="dg-title dg-1">
+<tspan x="6" y="123">Datos</tspan>
+</text>
+<g class="dg-label">
+<rect x="11" y="83" width="85" height="15">
+</rect>
+<text>
+<tspan x="53.5" y="94">Captura demo</tspan>
+</text>
+</g>
+<g class="dg-label">
+<rect x="118" y="83" width="83" height="15">
+</rect>
+<text>
+<tspan x="159.5" y="94">Archivo demo</tspan>
+</text>
+</g>
+<g data-node="nuevo" class="dg-node">
+<rect x="22" y="27" width="96" height="42" rx="5">
+</rect>
+<text>
+<tspan x="70" y="44">Sistema </tspan>
+<tspan x="70" y="59">nuevo</tspan>
+</text>
+</g>
+<g data-node="base" class="dg-node">
+<rect x="6" y="133" width="96" height="42" rx="5">
+</rect>
+<text>
+<tspan x="54" y="157.5">Sistema base</tspan>
+</text>
+</g>
+<g data-node="copia" class="dg-node">
+<rect x="112" y="133" width="96" height="42" rx="5">
+</rect>
+<text>
+<tspan x="160" y="157.5">Sistema copia</tspan>
+</text>
+</g>
+</svg>"
+`;
+
+exports[`markup > vertical drawing 1`] = `
+"<svg role="img" aria-labelledby="alt" viewBox="0 0 170 249" class="dg" style="max-width:221px">
+<rect class="dg-layer dg-0" x="0" y="0" width="170" height="75" rx="6">
+</rect>
+<rect class="dg-layer dg-1" x="0" y="87" width="170" height="75" rx="6">
+</rect>
+<rect class="dg-layer dg-2" x="0" y="174" width="170" height="75" rx="6">
+</rect>
+<path data-flow="f-viejo" class="dg-flow is-off" d="M94.5 156V163H139.3V201M135.3 197l4 4l4 -4">
+</path>
+<path data-flow="f-nuevo" class="dg-flow" d="M103.5 69V86H50.5V168H114.7V201M110.7 197l4 4l4 -4">
+</path>
+<path data-flow="f-extra" class="dg-flow is-off" d="M66.5 69V76H38.5V163H30.7V201M26.7 197l4 4l4 -4">
+</path>
+<path data-flow="f-sube" class="dg-flow" d="M55.3 201V173H44.5V81H85V69M81 73l4 -4l4 4">
+</path>
+<text class="dg-title dg-0">
+<tspan x="6" y="17">Aplicaciones</tspan>
+</text>
+<text class="dg-title dg-1">
+<tspan x="6" y="104">Puente</tspan>
+</text>
+<text class="dg-title dg-2">
+<tspan x="6" y="191">Datos</tspan>
+</text>
+<g data-node="viejo" class="dg-node is-off">
+<rect x="57.5" y="114" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="94.5" y="131">Sistema </tspan>
+<tspan x="94.5" y="146">viejo</tspan>
+</text>
+</g>
+<g data-node="nuevo" class="dg-node">
+<rect x="48" y="27" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="85" y="44">Sistema </tspan>
+<tspan x="85" y="59">nuevo</tspan>
+</text>
+</g>
+<g data-node="base" class="dg-node">
+<rect x="90" y="201" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="127" y="218">Sistema </tspan>
+<tspan x="127" y="233">base</tspan>
+</text>
+</g>
+<g data-node="copia" class="dg-node">
+<rect x="6" y="201" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="43" y="218">Sistema </tspan>
+<tspan x="43" y="233">copia</tspan>
+</text>
+</g>
+</svg>"
+`;
+
+exports[`markup > verticalFinal drawing 1`] = `
+"<svg role="img" aria-labelledby="alt" viewBox="0 0 170 152" class="dg" style="max-width:221px">
+<rect class="dg-layer dg-0" x="0" y="0" width="170" height="75" rx="6">
+</rect>
+<rect class="dg-layer dg-1" x="0" y="77" width="170" height="75" rx="6">
+</rect>
+<path data-flow="f-nuevo" class="dg-flow" d="M43 69V104M39 100l4 4l4 -4">
+</path>
+<path data-flow="f-sube" class="dg-flow" d="M127 104V76H67V69M63 73l4 -4l4 4">
+</path>
+<text class="dg-title dg-0">
+<tspan x="6" y="17">Aplicaciones</tspan>
+</text>
+<text class="dg-title dg-1">
+<tspan x="6" y="94">Datos</tspan>
+</text>
+<g data-node="nuevo" class="dg-node">
+<rect x="18" y="27" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="55" y="44">Sistema </tspan>
+<tspan x="55" y="59">nuevo</tspan>
+</text>
+</g>
+<g data-node="base" class="dg-node">
+<rect x="6" y="104" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="43" y="121">Sistema </tspan>
+<tspan x="43" y="136">base</tspan>
+</text>
+</g>
+<g data-node="copia" class="dg-node">
+<rect x="90" y="104" width="74" height="42" rx="5">
+</rect>
+<text>
+<tspan x="127" y="121">Sistema </tspan>
+<tspan x="127" y="136">copia</tspan>
+</text>
+</g>
+</svg>"
+`;
